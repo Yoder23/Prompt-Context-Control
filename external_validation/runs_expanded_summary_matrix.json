@@ -1,0 +1,1090 @@
+{
+  "summaries": [
+    {
+      "cases": 9,
+      "average_raw_tokens": 67.33,
+      "average_compiled_tokens": 39.44,
+      "average_metadata_tokens": 0.0,
+      "average_structural_overhead_tokens": 0.0,
+      "average_token_delta": -27.89,
+      "average_token_ratio": 0.596,
+      "dominance_pass_rate": 1.0,
+      "average_files_touched": 2.22,
+      "tests_pass_rate": 1.0,
+      "average_patch_correctness": 1.0,
+      "agent": "codex",
+      "mode": "safe"
+    },
+    {
+      "cases": 9,
+      "average_raw_tokens": 67.33,
+      "average_compiled_tokens": 39.44,
+      "average_metadata_tokens": 0.0,
+      "average_structural_overhead_tokens": 0.0,
+      "average_token_delta": -27.89,
+      "average_token_ratio": 0.596,
+      "dominance_pass_rate": 1.0,
+      "average_files_touched": 2.22,
+      "tests_pass_rate": 1.0,
+      "average_patch_correctness": 1.0,
+      "agent": "codex",
+      "mode": "balanced"
+    },
+    {
+      "cases": 9,
+      "average_raw_tokens": 67.33,
+      "average_compiled_tokens": 39.44,
+      "average_metadata_tokens": 0.0,
+      "average_structural_overhead_tokens": 0.0,
+      "average_token_delta": -27.89,
+      "average_token_ratio": 0.596,
+      "dominance_pass_rate": 1.0,
+      "average_files_touched": 2.22,
+      "tests_pass_rate": 1.0,
+      "average_patch_correctness": 1.0,
+      "agent": "codex",
+      "mode": "aggressive"
+    },
+    {
+      "cases": 9,
+      "average_raw_tokens": 67.33,
+      "average_compiled_tokens": 39.44,
+      "average_metadata_tokens": 0.0,
+      "average_structural_overhead_tokens": 0.0,
+      "average_token_delta": -27.89,
+      "average_token_ratio": 0.596,
+      "dominance_pass_rate": 1.0,
+      "average_files_touched": 2.22,
+      "tests_pass_rate": 1.0,
+      "average_patch_correctness": 1.0,
+      "agent": "codex",
+      "mode": "max_savings"
+    }
+  ],
+  "results": [
+    {
+      "case": "billing_rounding",
+      "agent": "codex",
+      "mode": "safe",
+      "raw_tokens": 50,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -26,
+      "token_ratio": 0.48,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "tests/test_billing.py"
+      ],
+      "actual_changed_files": [
+        "tests/test_billing.py"
+      ],
+      "files_touched": 1,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix invoice total rounding in src/billing.py. Current behavior truncates tax.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "complex_checkout_totals",
+      "agent": "codex",
+      "mode": "safe",
+      "raw_tokens": 112,
+      "compiled_tokens": 39,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -73,
+      "token_ratio": 0.348,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "actual_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "usable_with_caution",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Checkout totals are wrong in src/cart_totals.py and src/discounts.py; File: src/cart_totals.py; Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax; Tests: focused boundary checks"
+    },
+    {
+      "case": "complex_retry_jitter",
+      "agent": "codex",
+      "mode": "safe",
+      "raw_tokens": 63,
+      "compiled_tokens": 40,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -23,
+      "token_ratio": 0.635,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "actual_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Retry scheduling is flaky across src/backoff.py and src/client.py.\nRule: Deliver expected behavior: exponential backoff with bounded jitter, always <= cap.\nTests: Add tests: Add boundary tests around threshold values, including decimal precision edge cases.\n"
+    },
+    {
+      "case": "discount_cap",
+      "agent": "codex",
+      "mode": "safe",
+      "raw_tokens": 68,
+      "compiled_tokens": 35,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -33,
+      "token_ratio": 0.515,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "actual_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price.\nRule: Preserve numeric floor and ceiling invariants. Rounding order matters.\nTests: Add boundary tests for threshold values and decimal precision.\n"
+    },
+    {
+      "case": "path_normalization",
+      "agent": "codex",
+      "mode": "safe",
+      "raw_tokens": 52,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -28,
+      "token_ratio": 0.462,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "actual_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix Windows path normalization in src/path_utils.py. A report path like.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "retry_backoff",
+      "agent": "codex",
+      "mode": "safe",
+      "raw_tokens": 64,
+      "compiled_tokens": 55,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -9,
+      "token_ratio": 0.859,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "actual_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too.\nRule: Deliver expected behavior: delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API.\nTests: Add focused tests for core path and one boundary case.\n"
+    },
+    {
+      "case": "simple_clamp_percentage",
+      "agent": "codex",
+      "mode": "safe",
+      "raw_tokens": 82,
+      "compiled_tokens": 60,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -22,
+      "token_ratio": 0.732,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "actual_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show.\nRule: Deliver expected behavior: percentage must always stay in [0, 100], and total=0 should safely return 0.0.\nTests: Add tests: Keep function signature unchanged and add/update focused tests only.\n"
+    },
+    {
+      "case": "simple_username_normalize",
+      "agent": "codex",
+      "mode": "safe",
+      "raw_tokens": 60,
+      "compiled_tokens": 54,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -6,
+      "token_ratio": 0.9,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "actual_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.\nRule: Deliver expected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.\nTests: Add tests: Keep function name/signature unchanged and add minimal tests.\n"
+    },
+    {
+      "case": "slug_sanitizer",
+      "agent": "codex",
+      "mode": "safe",
+      "raw_tokens": 55,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -31,
+      "token_ratio": 0.436,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "actual_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "billing_rounding",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 50,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -26,
+      "token_ratio": 0.48,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "tests/test_billing.py"
+      ],
+      "actual_changed_files": [
+        "tests/test_billing.py"
+      ],
+      "files_touched": 1,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix invoice total rounding in src/billing.py. Current behavior truncates tax.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "complex_checkout_totals",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 112,
+      "compiled_tokens": 39,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -73,
+      "token_ratio": 0.348,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "actual_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "usable_with_caution",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Checkout totals are wrong in src/cart_totals.py and src/discounts.py; File: src/cart_totals.py; Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax; Tests: focused boundary checks"
+    },
+    {
+      "case": "complex_retry_jitter",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 63,
+      "compiled_tokens": 40,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -23,
+      "token_ratio": 0.635,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "actual_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Retry scheduling is flaky across src/backoff.py and src/client.py.\nRule: Deliver expected behavior: exponential backoff with bounded jitter, always <= cap.\nTests: Add tests: Add boundary tests around threshold values, including decimal precision edge cases.\n"
+    },
+    {
+      "case": "discount_cap",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 68,
+      "compiled_tokens": 35,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -33,
+      "token_ratio": 0.515,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "actual_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price.\nRule: Preserve numeric floor and ceiling invariants. Rounding order matters.\nTests: Add boundary tests for threshold values and decimal precision.\n"
+    },
+    {
+      "case": "path_normalization",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 52,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -28,
+      "token_ratio": 0.462,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "actual_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix Windows path normalization in src/path_utils.py. A report path like.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "retry_backoff",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 64,
+      "compiled_tokens": 55,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -9,
+      "token_ratio": 0.859,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "actual_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too.\nRule: Deliver expected behavior: delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API.\nTests: Add focused tests for core path and one boundary case.\n"
+    },
+    {
+      "case": "simple_clamp_percentage",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 82,
+      "compiled_tokens": 60,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -22,
+      "token_ratio": 0.732,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "actual_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show.\nRule: Deliver expected behavior: percentage must always stay in [0, 100], and total=0 should safely return 0.0.\nTests: Add tests: Keep function signature unchanged and add/update focused tests only.\n"
+    },
+    {
+      "case": "simple_username_normalize",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 60,
+      "compiled_tokens": 54,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -6,
+      "token_ratio": 0.9,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "actual_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.\nRule: Deliver expected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.\nTests: Add tests: Keep function name/signature unchanged and add minimal tests.\n"
+    },
+    {
+      "case": "slug_sanitizer",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 55,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -31,
+      "token_ratio": 0.436,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "actual_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "billing_rounding",
+      "agent": "codex",
+      "mode": "aggressive",
+      "raw_tokens": 50,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -26,
+      "token_ratio": 0.48,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "tests/test_billing.py"
+      ],
+      "actual_changed_files": [
+        "tests/test_billing.py"
+      ],
+      "files_touched": 1,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix invoice total rounding in src/billing.py. Current behavior truncates tax.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "complex_checkout_totals",
+      "agent": "codex",
+      "mode": "aggressive",
+      "raw_tokens": 112,
+      "compiled_tokens": 39,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -73,
+      "token_ratio": 0.348,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "actual_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "usable_with_caution",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Checkout totals are wrong in src/cart_totals.py and src/discounts.py; File: src/cart_totals.py; Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax; Tests: focused boundary checks"
+    },
+    {
+      "case": "complex_retry_jitter",
+      "agent": "codex",
+      "mode": "aggressive",
+      "raw_tokens": 63,
+      "compiled_tokens": 40,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -23,
+      "token_ratio": 0.635,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "actual_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Retry scheduling is flaky across src/backoff.py and src/client.py.\nRule: Deliver expected behavior: exponential backoff with bounded jitter, always <= cap.\nTests: Add tests: Add boundary tests around threshold values, including decimal precision edge cases.\n"
+    },
+    {
+      "case": "discount_cap",
+      "agent": "codex",
+      "mode": "aggressive",
+      "raw_tokens": 68,
+      "compiled_tokens": 35,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -33,
+      "token_ratio": 0.515,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "actual_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price.\nRule: Preserve numeric floor and ceiling invariants. Rounding order matters.\nTests: Add boundary tests for threshold values and decimal precision.\n"
+    },
+    {
+      "case": "path_normalization",
+      "agent": "codex",
+      "mode": "aggressive",
+      "raw_tokens": 52,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -28,
+      "token_ratio": 0.462,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "actual_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix Windows path normalization in src/path_utils.py. A report path like.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "retry_backoff",
+      "agent": "codex",
+      "mode": "aggressive",
+      "raw_tokens": 64,
+      "compiled_tokens": 55,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -9,
+      "token_ratio": 0.859,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "actual_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too.\nRule: Deliver expected behavior: delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API.\nTests: Add focused tests for core path and one boundary case.\n"
+    },
+    {
+      "case": "simple_clamp_percentage",
+      "agent": "codex",
+      "mode": "aggressive",
+      "raw_tokens": 82,
+      "compiled_tokens": 60,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -22,
+      "token_ratio": 0.732,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "actual_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show.\nRule: Deliver expected behavior: percentage must always stay in [0, 100], and total=0 should safely return 0.0.\nTests: Add tests: Keep function signature unchanged and add/update focused tests only.\n"
+    },
+    {
+      "case": "simple_username_normalize",
+      "agent": "codex",
+      "mode": "aggressive",
+      "raw_tokens": 60,
+      "compiled_tokens": 54,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -6,
+      "token_ratio": 0.9,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "actual_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.\nRule: Deliver expected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.\nTests: Add tests: Keep function name/signature unchanged and add minimal tests.\n"
+    },
+    {
+      "case": "slug_sanitizer",
+      "agent": "codex",
+      "mode": "aggressive",
+      "raw_tokens": 55,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -31,
+      "token_ratio": 0.436,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "actual_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "billing_rounding",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_tokens": 50,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -26,
+      "token_ratio": 0.48,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "tests/test_billing.py"
+      ],
+      "actual_changed_files": [
+        "tests/test_billing.py"
+      ],
+      "files_touched": 1,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix invoice total rounding in src/billing.py. Current behavior truncates tax.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "complex_checkout_totals",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_tokens": 112,
+      "compiled_tokens": 39,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -73,
+      "token_ratio": 0.348,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "actual_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "usable_with_caution",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Checkout totals are wrong in src/cart_totals.py and src/discounts.py; File: src/cart_totals.py; Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax; Tests: focused boundary checks"
+    },
+    {
+      "case": "complex_retry_jitter",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_tokens": 63,
+      "compiled_tokens": 40,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -23,
+      "token_ratio": 0.635,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "actual_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Retry scheduling is flaky across src/backoff.py and src/client.py.\nRule: Deliver expected behavior: exponential backoff with bounded jitter, always <= cap.\nTests: Add tests: Add boundary tests around threshold values, including decimal precision edge cases.\n"
+    },
+    {
+      "case": "discount_cap",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_tokens": 68,
+      "compiled_tokens": 35,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -33,
+      "token_ratio": 0.515,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "actual_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price.\nRule: Preserve numeric floor and ceiling invariants. Rounding order matters.\nTests: Add boundary tests for threshold values and decimal precision.\n"
+    },
+    {
+      "case": "path_normalization",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_tokens": 52,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -28,
+      "token_ratio": 0.462,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "actual_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix Windows path normalization in src/path_utils.py. A report path like.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    },
+    {
+      "case": "retry_backoff",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_tokens": 64,
+      "compiled_tokens": 55,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -9,
+      "token_ratio": 0.859,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "actual_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too.\nRule: Deliver expected behavior: delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API.\nTests: Add focused tests for core path and one boundary case.\n"
+    },
+    {
+      "case": "simple_clamp_percentage",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_tokens": 82,
+      "compiled_tokens": 60,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -22,
+      "token_ratio": 0.732,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "actual_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show.\nRule: Deliver expected behavior: percentage must always stay in [0, 100], and total=0 should safely return 0.0.\nTests: Add tests: Keep function signature unchanged and add/update focused tests only.\n"
+    },
+    {
+      "case": "simple_username_normalize",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_tokens": 60,
+      "compiled_tokens": 54,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -6,
+      "token_ratio": 0.9,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "actual_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.\nRule: Deliver expected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.\nTests: Add tests: Keep function name/signature unchanged and add minimal tests.\n"
+    },
+    {
+      "case": "slug_sanitizer",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_tokens": 55,
+      "compiled_tokens": 24,
+      "metadata_tokens": 0,
+      "structural_overhead_tokens": 0,
+      "token_delta": -31,
+      "token_ratio": 0.436,
+      "dominance_pass": true,
+      "reference_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "actual_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n"
+    }
+  ]
+}

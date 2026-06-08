@@ -1,0 +1,27 @@
+{
+  "case": "complex_checkout_totals",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 112,
+  "compiled_tokens": 304,
+  "token_delta": 192,
+  "token_ratio": 2.714,
+  "reference_changed_files": [
+    "cart_totals.py",
+    "discounts.py",
+    "tests/test_checkout_totals.py"
+  ],
+  "actual_changed_files": [
+    "cart_totals.py",
+    "discounts.py",
+    "tests/test_checkout_totals.py"
+  ],
+  "files_touched": 3,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "usable_with_caution",
+  "package_type": "execution",
+  "compiled_prompt": "Task: Checkout totals are wrong in src/cart_totals.py and src/discounts.py.\nCurrent: issue: coupon is applied after tax, and oversized coupon values can produce invalid totals.\nExpected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax.\nLikely areas:\n- src/cart_totals.py\n- src/discounts.py\n- src/avatar.py\nConstraints:\n- Keep function signatures stable\nAcceptance criteria:\n- apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax\n- Preserve numeric floor/ceiling invariants exactly; do not violate them because of rounding order\n- Add boundary tests around threshold values, including decimal precision edge cases\n- Relevant tests run or recommended\nRelevant context:\n- src/cart_totals.py: Checkout totals are wrong in src/cart_totals.py and src/discounts.py. Failing evidence: calculate_total(100, 0.10, 0.20) expected 88.0 but got 90.0. No broad refactor. Keep functi\u2026\nOutput:\n- Root cause\n- Files changed\n- Patch summary\n- Tests run/recommended\n- No long background\n- No unrelated refactors\nAvoid:\n- Long background explanations\n- Unrelated refactors\n- Full file rewrites unless necessary\n\nReliability status: usable_with_caution\nPackage type: execution\nSemantic warnings:\n- [important] lost_requirements: Some explicit requirements were not preserved in the compiled package.\n- [important] hallucinated_requirements: Compiled package may include unsupported assumptions.\n- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.\nRecommended action: Proceed with execution package. Apply minimal changes and validate with tests.\n"
+}

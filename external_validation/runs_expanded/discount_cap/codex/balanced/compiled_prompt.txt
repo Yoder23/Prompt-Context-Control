@@ -1,0 +1,29 @@
+Task: Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price below the minimum floor and some users get free orders. Expected: never return below min_price. Keep function signature unchanged. Add/update focused tests only. Failing example: apply_discount(10.0, 0.95, 2.0) should return 2.0 but returns 0.5.
+Current: discount can drive final price below the minimum floor and some users get free orders.
+Expected: never return below min_price. Keep function signature unchanged. Add/update focused tests only. Failing example: apply_discount(10.0, 0.95, 2.0) should return 2.0 but returns 0.5.
+Likely areas:
+- src/pricing.py
+Constraints:
+- Keep function signature unchanged
+Acceptance criteria:
+- never return below min_price. Keep function signature unchanged. Add/update focused tests only. Failing example: apply_discount(10.0, 0.95, 2.0) should return 2.0 but returns 0.5
+- Relevant tests run or recommended
+Relevant context:
+- src/pricing.py: Please fix pricing discount logic in src/pricing.py. Keep function signature unchanged.
+Output:
+- Root cause
+- Files changed
+- Patch summary
+- Tests run/recommended
+- No long background
+- No unrelated refactors
+Avoid:
+- Long background explanations
+- Unrelated refactors
+- Full file rewrites unless necessary
+
+Reliability status: ready
+Package type: execution
+Semantic warnings:
+- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.
+Recommended action: Proceed with execution package. Apply minimal changes and validate with tests.

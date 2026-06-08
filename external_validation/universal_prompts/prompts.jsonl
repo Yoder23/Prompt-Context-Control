@@ -1,0 +1,6 @@
+{"id":"coding_bugfix","prompt":"Fix a crash in src/parser.py: parse_line throws ValueError on empty rows; expected skip-empty behavior; keep signature stable and add focused tests."}
+{"id":"docs_rewrite","prompt":"Rewrite release notes into concise customer-facing language, preserve all version numbers and dates, and avoid internal jargon."}
+{"id":"meeting_brief","prompt":"Turn these rough notes into a clear meeting brief with decisions, owners, and next steps. Keep it under 200 words."}
+{"id":"email_draft","prompt":"Draft a professional follow-up email after a delayed delivery. Be empathetic, clear, and include a proposed timeline."}
+{"id":"analysis_plan","prompt":"Given noisy experiment logs, propose a step-by-step analysis plan with assumptions, risks, and validation checkpoints."}
+{"id":"brainstorming","prompt":"Generate 8 campaign ideas for a developer tool launch, grouped by audience segment, with one measurable KPI per idea."}

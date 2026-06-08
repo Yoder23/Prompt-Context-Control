@@ -1,0 +1,144 @@
+Please help me fix the billing page. Annual users are seeing monthly renewal dates even though they are on annual plans. I think it might be in SubscriptionCard or PlanBadge, but I am not sure. Please preserve the layout because that page is fragile. If there are nearby tests, update them.
+
+File: src/billing/SubscriptionCard.tsx
+```tsx
+export function SubscriptionCard({ user }) {
+  return (
+    <section className="billing-card">
+      <PlanBadge plan={user.subscription.plan} />
+      <div>Renewal: {formatRenewalDate(user.subscription.renewalDate)}</div>
+    </section>
+  );
+}
+```
+
+File: src/billing/formatRenewalDate.ts
+```ts
+export function formatRenewalDate(date: string) {
+  return new Date(date).toISOString().slice(0, 10);
+}
+```
+
+File: tests/billing/renewal-date.test.ts
+```ts
+it('shows monthly renewal date for monthly users', () => {
+  expect(renderRenewal(monthlyUser)).toContain('2026-07-01');
+});
+```
+
+Observed failure:
+Annual user saw Renewal: 2026-07-01 even though annualRenewalDate is 2027-06-01.
+AssertionError: expected billing card to contain 2027-06-01 but got 2026-07-01
+
+Old failed attempt:
+I tried changing PlanBadge to display annualRenewalDate, but that affected the badge label and did not change the actual Renewal row. Revert that approach.
+
+Large API payload excerpt:
+{
+  "id": "user_123",
+  "subscription": {
+    "plan": "annual",
+    "renewalDate": "2026-07-01",
+    "annualRenewalDate": "2027-06-01",
+    "billingCycle": "annual",
+    "metadata": {
+      "timezone": "America/New_York",
+      "source": "stripe",
+      "irrelevantFieldA": "...",
+      "irrelevantFieldB": "...",
+      "irrelevantFieldC": "..."
+    }
+  }
+}
+
+Unrelated file: src/settings/ProfileAvatar.tsx
+```tsx
+export function ProfileAvatar() {
+  return <img alt="avatar" />;
+}
+```
+
+package-lock.json
+{"lockfileVersion": 3, "packages": {"node_modules/react": {}, "node_modules/lodash": {}}}
+
+Repeated Stripe webhook logs below are probably unrelated:
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated

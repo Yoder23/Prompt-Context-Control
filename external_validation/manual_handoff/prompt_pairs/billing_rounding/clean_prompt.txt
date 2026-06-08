@@ -1,0 +1,3 @@
+Task: Fix invoice total rounding in src/billing.py. Current behavior truncates tax.
+Rule: Preserve expected behavior and avoid regressions.
+Tests: Run focused tests.

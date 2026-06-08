@@ -1,0 +1,1 @@
+Fix: Please fix pricing discount logic in src/pricing.py. Right now disc...; File: src/pricing.py; Invariant: Preserve numeric floor/ceiling invariants exactly; do not violate them because of rounding order; Tests: Add boundary tests around threshold values, including decimal precision edge cases

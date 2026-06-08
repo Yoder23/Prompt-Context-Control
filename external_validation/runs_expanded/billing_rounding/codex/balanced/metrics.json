@@ -1,0 +1,25 @@
+{
+  "case": "billing_rounding",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 50,
+  "compiled_tokens": 239,
+  "token_delta": 189,
+  "token_ratio": 4.78,
+  "reference_changed_files": [
+    "billing.py",
+    "tests/test_billing.py"
+  ],
+  "actual_changed_files": [
+    "billing.py",
+    "tests/test_billing.py"
+  ],
+  "files_touched": 2,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Task: Fix invoice total rounding in src/billing.py. Current behavior truncates tax and undercharges customers. Expected total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public API stable. Add a focused test if needed. Relevant failure: expected 108.25 but got 108.00.\nCurrent: behavior truncates tax and undercharges customers.\nExpected: total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public API stable. Add a focused test if needed. Relevant failure: expected 108.25 but got 108.00.\nLikely areas:\n- src/billing.py\nConstraints:\n- Keep the public API stable\nAcceptance criteria:\n- total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public API stable. Add a focused test if needed. Relevant failure: expected 108.25 but got 108.00\n- Relevant tests run or recommended\nRelevant context:\n- src/billing.py: Fix invoice total rounding in src/billing.py. Relevant failure: expected 108.25 but got 108.00.\nOutput:\n- Root cause\n- Files changed\n- Patch summary\n- Tests run/recommended\n- No long background\n- No unrelated refactors\nAvoid:\n- Long background explanations\n- Unrelated refactors\n- Full file rewrites unless necessary\n\nReliability status: ready\nPackage type: execution\nSemantic warnings:\n- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.\nRecommended action: Proceed with execution package. Apply minimal changes and validate with tests.\n"
+}

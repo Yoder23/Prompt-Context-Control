@@ -1,0 +1,12 @@
+fixture: messy_billing_bug
+input_tokens: 1029
+agent_tokens: 242
+input_savings_percent: 76.5
+expected_include_recall: 1.0
+expected_exclude_recall: 1.0
+requirement_preservation: 1.0
+included_count: 4
+summarized_count: 2
+excluded_count: 4
+risk: low
+PASS

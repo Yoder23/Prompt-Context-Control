@@ -1,0 +1,249 @@
+{
+  "summaries": [
+    {
+      "cases": 9,
+      "average_raw_tokens": 67.33,
+      "average_compiled_tokens": 75.67,
+      "average_token_delta": 8.33,
+      "average_token_ratio": 0.991,
+      "average_files_touched": 2.33,
+      "tests_pass_rate": 1.0,
+      "average_patch_correctness": 1.0,
+      "agent": "codex",
+      "mode": "balanced"
+    }
+  ],
+  "results": [
+    {
+      "case": "billing_rounding",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 50,
+      "compiled_tokens": 43,
+      "token_delta": -7,
+      "token_ratio": 0.86,
+      "reference_changed_files": [
+        "billing.py",
+        "tests/test_billing.py"
+      ],
+      "actual_changed_files": [
+        "billing.py",
+        "tests/test_billing.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": "C:\\Users\\samyo\\Downloads\\cac_context_compiler_v1_3\\cac_context_compiler_v1_3\\external_validation\\runs_expanded_v2\\billing_rounding\\codex\\balanced",
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Fix invoice total rounding in src/billing.py. Current behavior trun...; File: src/billing.py; Expected: total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public A...\n"
+    },
+    {
+      "case": "complex_checkout_totals",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 112,
+      "compiled_tokens": 304,
+      "token_delta": 192,
+      "token_ratio": 2.714,
+      "reference_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "actual_changed_files": [
+        "cart_totals.py",
+        "discounts.py",
+        "tests/test_checkout_totals.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": "C:\\Users\\samyo\\Downloads\\cac_context_compiler_v1_3\\cac_context_compiler_v1_3\\external_validation\\runs_expanded_v2\\complex_checkout_totals\\codex\\balanced",
+      "status": "usable_with_caution",
+      "package_type": "execution",
+      "compiled_prompt": "Task: Checkout totals are wrong in src/cart_totals.py and src/discounts.py.\nCurrent: issue: coupon is applied after tax, and oversized coupon values can produce invalid totals.\nExpected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax.\nLikely areas:\n- src/cart_totals.py\n- src/discounts.py\n- src/avatar.py\nConstraints:\n- Keep function signatures stable\nAcceptance criteria:\n- apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax\n- Preserve numeric floor/ceiling invariants exactly; do not violate them because of rounding order\n- Add boundary tests around threshold values, including decimal precision edge cases\n- Relevant tests run or recommended\nRelevant context:\n- src/cart_totals.py: Checkout totals are wrong in src/cart_totals.py and src/discounts.py. Failing evidence: calculate_total(100, 0.10, 0.20) expected 88.0 but got 90.0. No broad refactor. Keep functi\u2026\nOutput:\n- Root cause\n- Files changed\n- Patch summary\n- Tests run/recommended\n- No long background\n- No unrelated refactors\nAvoid:\n- Long background explanations\n- Unrelated refactors\n- Full file rewrites unless necessary\n\nReliability status: usable_with_caution\nPackage type: execution\nSemantic warnings:\n- [important] lost_requirements: Some explicit requirements were not preserved in the compiled package.\n- [important] hallucinated_requirements: Compiled package may include unsupported assumptions.\n- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.\nRecommended action: Proceed with execution package. Apply minimal changes and validate with tests.\n"
+    },
+    {
+      "case": "complex_retry_jitter",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 63,
+      "compiled_tokens": 54,
+      "token_delta": -9,
+      "token_ratio": 0.857,
+      "reference_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "actual_changed_files": [
+        "backoff.py",
+        "client.py",
+        "tests/test_retry_jitter.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": "C:\\Users\\samyo\\Downloads\\cac_context_compiler_v1_3\\cac_context_compiler_v1_3\\external_validation\\runs_expanded_v2\\complex_retry_jitter\\codex\\balanced",
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Retry scheduling is flaky across src/backoff.py and src/client.py; File: src/backoff.py; Expected: exponential backoff with bounded jitter, always <= cap; Invariant: Preserve numeric floor/ceiling invariants exactly; do not violate them because of rounding order; Tests: Add boundary tests around threshold values, including decimal precision edge cases\n"
+    },
+    {
+      "case": "discount_cap",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 68,
+      "compiled_tokens": 46,
+      "token_delta": -22,
+      "token_ratio": 0.676,
+      "reference_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "actual_changed_files": [
+        "pricing.py",
+        "tests/test_pricing.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": "C:\\Users\\samyo\\Downloads\\cac_context_compiler_v1_3\\cac_context_compiler_v1_3\\external_validation\\runs_expanded_v2\\discount_cap\\codex\\balanced",
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Please fix pricing discount logic in src/pricing.py. Right now disc...; File: src/pricing.py; Invariant: Preserve numeric floor/ceiling invariants exactly; do not violate them because of rounding order; Tests: Add boundary tests around threshold values, including decimal precision edge cases\n"
+    },
+    {
+      "case": "path_normalization",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 52,
+      "compiled_tokens": 43,
+      "token_delta": -9,
+      "token_ratio": 0.827,
+      "reference_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "actual_changed_files": [
+        "path_utils.py",
+        "tests/test_path_utils.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": "C:\\Users\\samyo\\Downloads\\cac_context_compiler_v1_3\\cac_context_compiler_v1_3\\external_validation\\runs_expanded_v2\\path_normalization\\codex\\balanced",
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Fix Windows path normalization in src/path_utils.py. A report path...; File: src/path_utils.py; Expected: normalize to src/main.py, but current behavior leaves backslashes in the...; Tests: add boundary and decimal-edge checks\n"
+    },
+    {
+      "case": "retry_backoff",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 64,
+      "compiled_tokens": 54,
+      "token_delta": -10,
+      "token_ratio": 0.844,
+      "reference_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "actual_changed_files": [
+        "retry.py",
+        "service.py",
+        "tests/test_retry.py"
+      ],
+      "files_touched": 3,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": "C:\\Users\\samyo\\Downloads\\cac_context_compiler_v1_3\\cac_context_compiler_v1_3\\external_validation\\runs_expanded_v2\\retry_backoff\\codex\\balanced",
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Fix the retry schedule bug in src/retry.py and src/service.py. Curr...; File: src/retry.py; Expected: delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Kee...; Tests: add boundary and decimal-edge checks\n"
+    },
+    {
+      "case": "simple_clamp_percentage",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 82,
+      "compiled_tokens": 48,
+      "token_delta": -34,
+      "token_ratio": 0.585,
+      "reference_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "actual_changed_files": [
+        "metrics.py",
+        "tests/test_metrics.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": "C:\\Users\\samyo\\Downloads\\cac_context_compiler_v1_3\\cac_context_compiler_v1_3\\external_validation\\runs_expanded_v2\\simple_clamp_percentage\\codex\\balanced",
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Need a quick fix in src/metrics.py. We compute success rate but das...; File: src/metrics.py; Expected: percentage must always stay in [0, 100], and total=0 should safely retur...; Tests: add boundary and decimal-edge checks\n"
+    },
+    {
+      "case": "simple_username_normalize",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 60,
+      "compiled_tokens": 41,
+      "token_delta": -19,
+      "token_ratio": 0.683,
+      "reference_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "actual_changed_files": [
+        "tests/test_usernames.py",
+        "usernames.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": "C:\\Users\\samyo\\Downloads\\cac_context_compiler_v1_3\\cac_context_compiler_v1_3\\external_validation\\runs_expanded_v2\\simple_username_normalize\\codex\\balanced",
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Please patch src/usernames.py. We still accept messy usernames and...; File: src/usernames.py; Expected: lowercase, trim, collapse whitespace/punctuation to single underscores,...; Tests: add boundary and decimal-edge checks\n"
+    },
+    {
+      "case": "slug_sanitizer",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_tokens": 55,
+      "compiled_tokens": 48,
+      "token_delta": -7,
+      "token_ratio": 0.873,
+      "reference_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "actual_changed_files": [
+        "slug.py",
+        "tests/test_slug.py"
+      ],
+      "files_touched": 2,
+      "tests_passed": 1,
+      "tests_returncode": 0,
+      "patch_correctness": 1.0,
+      "bundle_path": "C:\\Users\\samyo\\Downloads\\cac_context_compiler_v1_3\\cac_context_compiler_v1_3\\external_validation\\runs_expanded_v2\\slug_sanitizer\\codex\\balanced",
+      "status": "ready",
+      "package_type": "execution",
+      "compiled_prompt": "Fix: Fix slug sanitizer in src/slug.py. It currently leaves repeated das...; File: src/slug.py; Expected: slug for \" Hello, World!! \" is \"hello-world\". Preserve function name and...\n"
+    }
+  ]
+}

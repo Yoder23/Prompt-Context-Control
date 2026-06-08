@@ -1,0 +1,17 @@
+{
+  "raw_tokens": 64,
+  "compiled_tokens": 256,
+  "token_delta": 192,
+  "reference_changed_files": [
+    "retry.py",
+    "service.py",
+    "tests/test_retry.py"
+  ],
+  "actual_changed_files": [
+    "retry.py",
+    "service.py",
+    "tests/test_retry.py"
+  ],
+  "tests_passed": 1,
+  "patch_correctness": 1.0
+}

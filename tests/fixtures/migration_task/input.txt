@@ -1,0 +1,1 @@
+﻿Migrate src/server/app.py from Flask to FastAPI incrementally. Preserve endpoint behavior and avoid broad rewrites.

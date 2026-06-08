@@ -1,0 +1,133 @@
+{
+  "optimized_prompt": "Task: Fix annual billing renewal-date display.\nCurrent: Annual subscribers see a monthly renewal date.\nExpected: Annual subscribers see the annual renewal date.\nLikely areas:\n- SubscriptionCard\n- src/billing/SubscriptionCard.tsx\n- PlanBadge\nConstraints:\n- Preserve existing layout\nNon-goals:\n- Do not refactor unrelated UI\nAcceptance criteria:\n- Annual subscribers see the annual renewal date\n- Monthly subscribers remain unchanged\n- Preserve existing layout\n- Relevant tests pass or test recommendations are provided\nRelevant context:\n- SubscriptionCard.tsx: Renewal row uses user.subscription.renewalDate\n- Observed: annual user saw 2026-07-01; annualRenewalDate is 2027-06-01\nSummarized context:\n- Repeated webhook logs below are probably unrelated:; omitted 6 repeated/low-signal log lines\nOutput:\n- Root cause\n- Files changed\n- Patch summary\n- Tests run/recommended\n- Keep explanation minimal unless implementation risk is high\nAvoid:\n- Long background explanations\n- Unrelated refactors\n- Full file rewrites unless necessary",
+  "task": {
+    "task_type": "bugfix",
+    "goal": "Fix annual billing renewal-date display",
+    "current_behavior": "Annual subscribers see a monthly renewal date",
+    "expected_behavior": "Annual subscribers see the annual renewal date",
+    "constraints": [
+      "Preserve existing layout"
+    ],
+    "non_goals": [
+      "Do not refactor unrelated UI"
+    ],
+    "likely_areas": [
+      "SubscriptionCard",
+      "src/billing/SubscriptionCard.tsx",
+      "PlanBadge"
+    ],
+    "acceptance_criteria": [
+      "Annual subscribers see the annual renewal date",
+      "Monthly subscribers remain unchanged",
+      "Preserve existing layout",
+      "Relevant tests pass or test recommendations are provided"
+    ],
+    "reproduction_steps": [],
+    "edge_cases": []
+  },
+  "included_context": [
+    {
+      "id": "ctx_2",
+      "title": "src/billing/SubscriptionCard.tsx",
+      "content": "File: src/billing/SubscriptionCard.tsx\nexport function SubscriptionCard({ user }) {\n  return <PlanBadge plan={user.plan} renewalDate={user.subscription.renewalDate} />\n}",
+      "token_estimate": 36,
+      "decision": "include",
+      "reasons": [
+        "contains file path or code symbol",
+        "matches likely task area",
+        "matches current behavior",
+        "matches expected behavior"
+      ],
+      "summary": null,
+      "risk_if_removed": "high"
+    },
+    {
+      "id": "ctx_3",
+      "title": "Context segment 3: Error:",
+      "content": "Error:\nAnnual user saw Renewal: 2026-07-01 even though annualRenewalDate is 2027-06-01.",
+      "token_estimate": 16,
+      "decision": "include",
+      "reasons": [
+        "contains error/failure signal",
+        "matches current behavior",
+        "matches expected behavior"
+      ],
+      "summary": null,
+      "risk_if_removed": "high"
+    }
+  ],
+  "summarized_context": [
+    {
+      "id": "ctx_4",
+      "title": "Repeated operational logs 4",
+      "content": "Repeated webhook logs below are probably unrelated:\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated",
+      "token_estimate": 32,
+      "decision": "summarize",
+      "reasons": [
+        "matches current behavior",
+        "matches expected behavior",
+        "contains repeated/low-signal operational logs"
+      ],
+      "summary": "Repeated webhook logs below are probably unrelated:; omitted 6 repeated/low-signal log lines",
+      "risk_if_removed": "low"
+    }
+  ],
+  "excluded_context": [
+    {
+      "id": "ctx_1",
+      "title": "SubscriptionCard",
+      "content": "Hey can you help me fix this issue in our app? The billing page is acting weird for annual subscribers. I noticed that it is showing what looks like a monthly renewal date even though the user is on an annual plan. I am not totally sure where the bug is but maybe somewhere in the SubscriptionCard component or maybe the plan badge thing. Please be careful not to mess with the layout because that page is kind of fragile. Also if there are tests nearby maybe update them.",
+      "token_estimate": 71,
+      "decision": "exclude",
+      "reasons": [
+        "contains file path or code symbol",
+        "matches likely task area",
+        "matches current behavior",
+        "matches expected behavior",
+        "task intent already compiled into structured package"
+      ],
+      "summary": null,
+      "risk_if_removed": "low"
+    }
+  ],
+  "output_policy": {
+    "verbosity": "concise",
+    "format": [
+      "Root cause",
+      "Files changed",
+      "Patch summary",
+      "Tests run/recommended",
+      "Keep explanation minimal unless implementation risk is high"
+    ],
+    "do_not_include": [
+      "Long background explanations",
+      "Unrelated refactors",
+      "Full file rewrites unless necessary"
+    ]
+  },
+  "risk_report": {
+    "intent_preservation_score": 0.99,
+    "execution_sufficiency_score": 0.88,
+    "risk": "low",
+    "warnings": [],
+    "preserved": [
+      "task goal",
+      "current behavior",
+      "expected behavior",
+      "constraints",
+      "acceptance criteria",
+      "high-relevance raw context",
+      "summarized long/medium-relevance context"
+    ],
+    "removed": [
+      "SubscriptionCard"
+    ]
+  },
+  "token_report": {
+    "original_input_tokens": 180,
+    "optimized_package_tokens": 155,
+    "estimated_input_savings_percent": 13.9,
+    "estimated_total_savings_percent": 17.8,
+    "optimizer_mode": "balanced"
+  }
+}

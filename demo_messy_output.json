@@ -1,0 +1,228 @@
+{
+  "optimized_prompt": "Task: Fix annual billing renewal-date display.\nCurrent: Annual subscribers see a monthly renewal date.\nExpected: Annual subscribers see the annual renewal date.\nLikely areas:\n- SubscriptionCard\n- PlanBadge\n- src/billing/SubscriptionCard.tsx\n- src/billing/formatRenewalDate.ts\n- tests/billing/renewal-date.test.ts\nConstraints:\n- Preserve existing layout\n- Add or update nearby tests if relevant\nNon-goals:\n- Do not refactor unrelated UI\n- Avoid a PlanBadge-only fix; update the Renewal row data source if needed\nAcceptance criteria:\n- Annual subscribers see the annual renewal date\n- Monthly subscribers remain unchanged\n- Preserve existing layout\n- Add or update nearby tests if relevant\nRelevant context:\n- SubscriptionCard.tsx: Renewal row uses user.subscription.renewalDate\n- formatRenewalDate.ts: formats the provided date value only\n- renewal-date.test.ts: existing test covers monthly renewal display\n- Observed: annual user saw 2026-07-01; annualRenewalDate is 2027-06-01\nSummarized context:\n- Prior failed attempt: PlanBadge-only change affected badge label but not Renewal row; avoid that approach\n- API payload: subscription.plan=annual; subscription.renewalDate=2026-07-01; subscription.annualRenewalDate=2027-06-01; subscription.billingCycle=annual; omitted metadata/irrelevant fields\nOutput:\n- Root cause\n- Files changed\n- Patch summary\n- Tests run/recommended\n- Keep explanation minimal unless implementation risk is high\nAvoid:\n- Long background explanations\n- Unrelated refactors\n- Full file rewrites unless necessary",
+  "task": {
+    "task_type": "bugfix",
+    "goal": "Fix annual billing renewal-date display",
+    "current_behavior": "Annual subscribers see a monthly renewal date",
+    "expected_behavior": "Annual subscribers see the annual renewal date",
+    "constraints": [
+      "Preserve existing layout",
+      "Add or update nearby tests if relevant"
+    ],
+    "non_goals": [
+      "Do not refactor unrelated UI",
+      "Avoid a PlanBadge-only fix; update the Renewal row data source if needed"
+    ],
+    "likely_areas": [
+      "SubscriptionCard",
+      "PlanBadge",
+      "src/billing/SubscriptionCard.tsx",
+      "src/billing/formatRenewalDate.ts",
+      "tests/billing/renewal-date.test.ts"
+    ],
+    "acceptance_criteria": [
+      "Annual subscribers see the annual renewal date",
+      "Monthly subscribers remain unchanged",
+      "Preserve existing layout",
+      "Add or update nearby tests if relevant"
+    ],
+    "reproduction_steps": [],
+    "edge_cases": []
+  },
+  "included_context": [
+    {
+      "id": "ctx_2",
+      "title": "src/billing/SubscriptionCard.tsx",
+      "content": "File: src/billing/SubscriptionCard.tsx\n```tsx\nexport function SubscriptionCard({ user }) {\n  return (\n    <section className=\"billing-card\">\n      <PlanBadge plan={user.subscription.plan} />\n      <div>Renewal: {formatRenewalDate(user.subscription.renewalDate)}</div>\n    </section>\n  );\n}\n```",
+      "token_estimate": 68,
+      "decision": "include",
+      "reasons": [
+        "contains file path or code symbol",
+        "matches likely task area",
+        "matches current behavior",
+        "matches expected behavior"
+      ],
+      "summary": null,
+      "risk_if_removed": "high"
+    },
+    {
+      "id": "ctx_3",
+      "title": "src/billing/formatRenewalDate.ts",
+      "content": "File: src/billing/formatRenewalDate.ts\n```ts\nexport function formatRenewalDate(date: string) {\n  return new Date(date).toISOString().slice(0, 10);\n}\n```",
+      "token_estimate": 39,
+      "decision": "include",
+      "reasons": [
+        "contains file path or code symbol",
+        "matches likely task area",
+        "matches current behavior",
+        "matches expected behavior"
+      ],
+      "summary": null,
+      "risk_if_removed": "high"
+    },
+    {
+      "id": "ctx_4",
+      "title": "tests/billing/renewal-date.test.ts",
+      "content": "File: tests/billing/renewal-date.test.ts\n```ts\nit('shows monthly renewal date for monthly users', () => {\n  expect(renderRenewal(monthlyUser)).toContain('2026-07-01');\n});\n```",
+      "token_estimate": 52,
+      "decision": "include",
+      "reasons": [
+        "contains file path or code symbol",
+        "matches likely task area",
+        "matches current behavior",
+        "matches expected behavior",
+        "contains test signal"
+      ],
+      "summary": null,
+      "risk_if_removed": "high"
+    },
+    {
+      "id": "ctx_5",
+      "title": "AssertionError",
+      "content": "Observed failure:\nAnnual user saw Renewal: 2026-07-01 even though annualRenewalDate is 2027-06-01.\nAssertionError: expected billing card to contain 2027-06-01 but got 2026-07-01",
+      "token_estimate": 31,
+      "decision": "include",
+      "reasons": [
+        "contains error/failure signal",
+        "contains file path or code symbol",
+        "matches current behavior",
+        "matches expected behavior"
+      ],
+      "summary": null,
+      "risk_if_removed": "high"
+    }
+  ],
+  "summarized_context": [
+    {
+      "id": "ctx_6",
+      "title": "PlanBadge",
+      "content": "Old failed attempt:\nI tried changing PlanBadge to display annualRenewalDate, but that affected the badge label and did not change the actual Renewal row. Revert that approach.",
+      "token_estimate": 23,
+      "decision": "summarize",
+      "reasons": [
+        "contains error/failure signal",
+        "contains file path or code symbol",
+        "matches likely task area",
+        "matches current behavior",
+        "matches expected behavior",
+        "contains prior failed attempt useful as a warning"
+      ],
+      "summary": "Prior failed attempt: PlanBadge-only change affected badge label but not Renewal row; avoid that approach",
+      "risk_if_removed": "medium"
+    },
+    {
+      "id": "ctx_7",
+      "title": "Context segment 7: Large API payload excerpt:",
+      "content": "Large API payload excerpt:\n{\n  \"id\": \"user_123\",\n  \"subscription\": {\n    \"plan\": \"annual\",\n    \"renewalDate\": \"2026-07-01\",\n    \"annualRenewalDate\": \"2027-06-01\",\n    \"billingCycle\": \"annual\",\n    \"metadata\": {\n      \"timezone\": \"America/New_York\",\n      \"source\": \"stripe\",\n      \"irrelevantFieldA\": \"...\",\n      \"irrelevantFieldB\": \"...\",\n      \"irrelevantFieldC\": \"...\"\n    }\n  }\n}",
+      "token_estimate": 102,
+      "decision": "summarize",
+      "reasons": [
+        "matches current behavior",
+        "matches expected behavior"
+      ],
+      "summary": "API payload: subscription.plan=annual; subscription.renewalDate=2026-07-01; subscription.annualRenewalDate=2027-06-01; subscription.billingCycle=annual; omitted metadata/irrelevant fields",
+      "risk_if_removed": "medium"
+    }
+  ],
+  "excluded_context": [
+    {
+      "id": "ctx_1",
+      "title": "SubscriptionCard",
+      "content": "Please help me fix the billing page. Annual users are seeing monthly renewal dates even though they are on annual plans. I think it might be in SubscriptionCard or PlanBadge, but I am not sure. Please preserve the layout because that page is fragile. If there are nearby tests, update them.",
+      "token_estimate": 43,
+      "decision": "exclude",
+      "reasons": [
+        "contains file path or code symbol",
+        "matches likely task area",
+        "matches current behavior",
+        "matches expected behavior",
+        "task intent already compiled into structured package"
+      ],
+      "summary": null,
+      "risk_if_removed": "low"
+    },
+    {
+      "id": "ctx_8",
+      "title": "src/settings/ProfileAvatar.tsx",
+      "content": "Unrelated file: src/settings/ProfileAvatar.tsx\n```tsx\nexport function ProfileAvatar() {\n  return <img alt=\"avatar\" />;\n}\n```",
+      "token_estimate": 31,
+      "decision": "exclude",
+      "reasons": [
+        "contains file path or code symbol",
+        "explicitly unrelated or off-task context"
+      ],
+      "summary": null,
+      "risk_if_removed": "low"
+    },
+    {
+      "id": "ctx_9",
+      "title": "Context segment 9: package-lock.json",
+      "content": "package-lock.json\n{\"lockfileVersion\": 3, \"packages\": {\"node_modules/react\": {}, \"node_modules/lodash\": {}}}",
+      "token_estimate": 32,
+      "decision": "exclude",
+      "reasons": [
+        "looks like lockfile/generated dependency context"
+      ],
+      "summary": null,
+      "risk_if_removed": "low"
+    },
+    {
+      "id": "ctx_10",
+      "title": "Repeated operational logs 10",
+      "content": "Repeated Stripe webhook logs below are probably unrelated:\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated\nstripe.webhook received invoice.updated",
+      "token_estimate": 466,
+      "decision": "exclude",
+      "reasons": [
+        "matches current behavior",
+        "matches expected behavior",
+        "contains repeated lines",
+        "contains repeated/low-signal operational logs"
+      ],
+      "summary": null,
+      "risk_if_removed": "low"
+    }
+  ],
+  "output_policy": {
+    "verbosity": "concise",
+    "format": [
+      "Root cause",
+      "Files changed",
+      "Patch summary",
+      "Tests run/recommended",
+      "Keep explanation minimal unless implementation risk is high"
+    ],
+    "do_not_include": [
+      "Long background explanations",
+      "Unrelated refactors",
+      "Full file rewrites unless necessary"
+    ]
+  },
+  "risk_report": {
+    "intent_preservation_score": 0.99,
+    "execution_sufficiency_score": 0.88,
+    "risk": "low",
+    "warnings": [],
+    "preserved": [
+      "task goal",
+      "current behavior",
+      "expected behavior",
+      "constraints",
+      "acceptance criteria",
+      "high-relevance raw context",
+      "summarized long/medium-relevance context"
+    ],
+    "removed": [
+      "SubscriptionCard",
+      "src/settings/ProfileAvatar.tsx",
+      "Context segment 9: package-lock.json",
+      "Repeated operational logs 10"
+    ]
+  },
+  "token_report": {
+    "original_input_tokens": 1029,
+    "optimized_package_tokens": 242,
+    "estimated_input_savings_percent": 76.5,
+    "estimated_total_savings_percent": 58.5,
+    "optimizer_mode": "balanced"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case": "simple_clamp_percentage",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 82,
+  "compiled_tokens": 48,
+  "token_delta": -34,
+  "token_ratio": 0.585,
+  "reference_changed_files": [
+    "metrics.py",
+    "tests/test_metrics.py"
+  ],
+  "actual_changed_files": [
+    "metrics.py",
+    "tests/test_metrics.py"
+  ],
+  "files_touched": 2,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Fix: Need a quick fix in src/metrics.py. We compute success rate but das...; File: src/metrics.py; Expected: percentage must always stay in [0, 100], and total=0 should safely retur...; Tests: add boundary and decimal-edge checks\n"
+}

@@ -1,0 +1,1 @@
+﻿Debug subscription mismatch. Large API payload excerpt: {"subscription":{"plan":"annual","renewalDate":"2026-07-01","annualRenewalDate":"2027-06-01","metadata":{"irrelevant":"x"}}}

@@ -1,0 +1,25 @@
+{
+  "case": "slug_sanitizer",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 55,
+  "compiled_tokens": 48,
+  "token_delta": -7,
+  "token_ratio": 0.873,
+  "reference_changed_files": [
+    "slug.py",
+    "tests/test_slug.py"
+  ],
+  "actual_changed_files": [
+    "slug.py",
+    "tests/test_slug.py"
+  ],
+  "files_touched": 2,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Fix: Fix slug sanitizer in src/slug.py. It currently leaves repeated das...; File: src/slug.py; Expected: slug for \" Hello, World!! \" is \"hello-world\". Preserve function name and...\n"
+}

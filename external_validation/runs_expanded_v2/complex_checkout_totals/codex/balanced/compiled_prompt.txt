@@ -1,0 +1,35 @@
+Task: Checkout totals are wrong in src/cart_totals.py and src/discounts.py.
+Current: issue: coupon is applied after tax, and oversized coupon values can produce invalid totals.
+Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax.
+Likely areas:
+- src/cart_totals.py
+- src/discounts.py
+- src/avatar.py
+Constraints:
+- Keep function signatures stable
+Acceptance criteria:
+- apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax
+- Preserve numeric floor/ceiling invariants exactly; do not violate them because of rounding order
+- Add boundary tests around threshold values, including decimal precision edge cases
+- Relevant tests run or recommended
+Relevant context:
+- src/cart_totals.py: Checkout totals are wrong in src/cart_totals.py and src/discounts.py. Failing evidence: calculate_total(100, 0.10, 0.20) expected 88.0 but got 90.0. No broad refactor. Keep functi…
+Output:
+- Root cause
+- Files changed
+- Patch summary
+- Tests run/recommended
+- No long background
+- No unrelated refactors
+Avoid:
+- Long background explanations
+- Unrelated refactors
+- Full file rewrites unless necessary
+
+Reliability status: usable_with_caution
+Package type: execution
+Semantic warnings:
+- [important] lost_requirements: Some explicit requirements were not preserved in the compiled package.
+- [important] hallucinated_requirements: Compiled package may include unsupported assumptions.
+- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.
+Recommended action: Proceed with execution package. Apply minimal changes and validate with tests.

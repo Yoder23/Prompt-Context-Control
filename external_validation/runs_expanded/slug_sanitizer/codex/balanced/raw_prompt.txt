@@ -1,0 +1,1 @@
+Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes and uppercase chars in output. Expected slug for " Hello,  World!! " is "hello-world". Preserve function name and return type. Add minimal tests only. Failing test shows "Hello--World" was returned.

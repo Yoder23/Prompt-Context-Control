@@ -1,0 +1,1 @@
+﻿Security review src/http/input.ts for injection and sanitization gaps. Only report high-confidence issues.

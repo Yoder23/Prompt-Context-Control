@@ -1,0 +1,38 @@
+Task: Fix annual billing renewal-date display.
+Current: Annual subscribers see a monthly renewal date.
+Expected: Annual subscribers see the annual renewal date.
+Likely areas:
+- SubscriptionCard
+- PlanBadge
+- src/billing/SubscriptionCard.tsx
+- src/billing/formatRenewalDate.ts
+- tests/billing/renewal-date.test.ts
+Constraints:
+- Preserve existing layout
+- Add or update nearby tests if relevant
+Non-goals:
+- Do not refactor unrelated UI
+- Avoid a PlanBadge-only fix; update the Renewal row data source if needed
+Acceptance criteria:
+- Annual subscribers see the annual renewal date
+- Monthly subscribers remain unchanged
+- Preserve existing layout
+- Add or update nearby tests if relevant
+Relevant context:
+- SubscriptionCard.tsx: Renewal row uses user.subscription.renewalDate
+- formatRenewalDate.ts: formats the provided date value only
+- renewal-date.test.ts: existing test covers monthly renewal display
+- Observed: annual user saw 2026-07-01; annualRenewalDate is 2027-06-01
+Summarized context:
+- Prior failed attempt: PlanBadge-only change affected badge label but not Renewal row; avoid that approach
+- API payload: subscription.plan=annual; subscription.renewalDate=2026-07-01; subscription.annualRenewalDate=2027-06-01; subscription.billingCycle=annual; omitted metadata/irrelevant fields
+Output:
+- Root cause
+- Files changed
+- Patch summary
+- Tests run/recommended
+- Keep explanation minimal unless implementation risk is high
+Avoid:
+- Long background explanations
+- Unrelated refactors
+- Full file rewrites unless necessary

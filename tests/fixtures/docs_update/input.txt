@@ -1,0 +1,1 @@
+﻿Update README.md documentation for checkout retry behavior and add usage example.

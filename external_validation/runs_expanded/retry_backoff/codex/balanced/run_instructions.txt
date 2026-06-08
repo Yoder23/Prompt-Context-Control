@@ -1,0 +1,4 @@
+Run the case twice against repo/:
+1) use raw_prompt.txt
+2) use compiled_prompt.txt
+Save resulting patched trees under compare_raw_root/<case>/ and compare_compiled_root/<case>/, then run compare mode.

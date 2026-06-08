@@ -1,0 +1,4 @@
+Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.
+Current behavior: normalize_username(" Alice   Doe ") returns "Alice   Doe".
+Expected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.
+Keep function name/signature unchanged and add minimal tests.

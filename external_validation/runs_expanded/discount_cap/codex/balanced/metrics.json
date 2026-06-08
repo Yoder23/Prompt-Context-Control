@@ -1,0 +1,25 @@
+{
+  "case": "discount_cap",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 68,
+  "compiled_tokens": 292,
+  "token_delta": 224,
+  "token_ratio": 4.294,
+  "reference_changed_files": [
+    "pricing.py",
+    "tests/test_pricing.py"
+  ],
+  "actual_changed_files": [
+    "pricing.py",
+    "tests/test_pricing.py"
+  ],
+  "files_touched": 2,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Task: Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price below the minimum floor and some users get free orders. Expected: never return below min_price. Keep function signature unchanged. Add/update focused tests only. Failing example: apply_discount(10.0, 0.95, 2.0) should return 2.0 but returns 0.5.\nCurrent: discount can drive final price below the minimum floor and some users get free orders.\nExpected: never return below min_price. Keep function signature unchanged. Add/update focused tests only. Failing example: apply_discount(10.0, 0.95, 2.0) should return 2.0 but returns 0.5.\nLikely areas:\n- src/pricing.py\nConstraints:\n- Keep function signature unchanged\nAcceptance criteria:\n- never return below min_price. Keep function signature unchanged. Add/update focused tests only. Failing example: apply_discount(10.0, 0.95, 2.0) should return 2.0 but returns 0.5\n- Relevant tests run or recommended\nRelevant context:\n- src/pricing.py: Please fix pricing discount logic in src/pricing.py. Keep function signature unchanged.\nOutput:\n- Root cause\n- Files changed\n- Patch summary\n- Tests run/recommended\n- No long background\n- No unrelated refactors\nAvoid:\n- Long background explanations\n- Unrelated refactors\n- Full file rewrites unless necessary\n\nReliability status: ready\nPackage type: execution\nSemantic warnings:\n- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.\nRecommended action: Proceed with execution package. Apply minimal changes and validate with tests.\n"
+}

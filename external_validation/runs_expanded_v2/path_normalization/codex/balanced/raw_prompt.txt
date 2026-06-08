@@ -1,0 +1,1 @@
+Fix Windows path normalization in src/path_utils.py. A report path like C:\repo\src\main.py should normalize to src/main.py, but current behavior leaves backslashes in the result and breaks downstream file matching. Preserve the helper signature. Relevant failure: expected src/main.py but got src\main.py.

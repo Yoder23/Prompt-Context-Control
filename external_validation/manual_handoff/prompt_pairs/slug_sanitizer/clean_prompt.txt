@@ -1,0 +1,3 @@
+Task: Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes.
+Rule: Preserve expected behavior and avoid regressions.
+Tests: Run focused tests.

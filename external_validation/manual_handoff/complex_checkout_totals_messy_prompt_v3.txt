@@ -1,0 +1,26 @@
+Need urgent help fixing checkout totals bug in this repo. I think src/cart_totals.py and src/discounts.py are involved but there may be callsites too. Right now coupons are being handled in the wrong order vs tax, and very large coupon values can create invalid totals.
+
+Observed failure from tests/history:
+- calculate_total(100, 0.10, 0.20) expected 88.0 but got 90.0.
+
+What we need behavior-wise:
+- apply coupon to subtotal first
+- clamp coupon into [0, 1]
+- apply tax after coupon is applied
+- keep function signatures unchanged
+- no broad refactor
+- add/update only focused tests
+
+Potentially relevant files:
+- src/cart_totals.py
+- src/discounts.py
+- maybe tests near checkout totals behavior
+
+Noise from prior context (ignore all of this):
+- webhook received invoice.updated x200
+- package-lock.json changed
+- src/avatar.py formatting only
+- previous discussion about unrelated UI card behavior
+- repeated logs from old retries and unrelated migration notes
+
+Please do minimal safe patch, briefly explain root cause, and include tests run or recommended.

@@ -1,0 +1,1 @@
+Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price below the minimum floor and some users get free orders. Expected: never return below min_price. Keep function signature unchanged. Add/update focused tests only. Failing example: apply_discount(10.0, 0.95, 2.0) should return 2.0 but returns 0.5.

@@ -1,0 +1,27 @@
+{
+  "case": "retry_backoff",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 64,
+  "compiled_tokens": 54,
+  "token_delta": -10,
+  "token_ratio": 0.844,
+  "reference_changed_files": [
+    "retry.py",
+    "service.py",
+    "tests/test_retry.py"
+  ],
+  "actual_changed_files": [
+    "retry.py",
+    "service.py",
+    "tests/test_retry.py"
+  ],
+  "files_touched": 3,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Fix: Fix the retry schedule bug in src/retry.py and src/service.py. Curr...; File: src/retry.py; Expected: delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Kee...; Tests: add boundary and decimal-edge checks\n"
+}

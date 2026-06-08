@@ -1,0 +1,1 @@
+Fix: Fix Windows path normalization in src/path_utils.py. A report path...; File: src/path_utils.py; Expected: normalize to src/main.py, but current behavior leaves backslashes in the...; Tests: add boundary and decimal-edge checks

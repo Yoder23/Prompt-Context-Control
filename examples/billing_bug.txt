@@ -1,0 +1,16 @@
+Hey can you help me fix this issue in our app? The billing page is acting weird for annual subscribers. I noticed that it is showing what looks like a monthly renewal date even though the user is on an annual plan. I am not totally sure where the bug is but maybe somewhere in the SubscriptionCard component or maybe the plan badge thing. Please be careful not to mess with the layout because that page is kind of fragile. Also if there are tests nearby maybe update them.
+
+File: src/billing/SubscriptionCard.tsx
+export function SubscriptionCard({ user }) {
+  return <PlanBadge plan={user.plan} renewalDate={user.subscription.renewalDate} />
+}
+
+Error:
+Annual user saw Renewal: 2026-07-01 even though annualRenewalDate is 2027-06-01.
+
+Repeated webhook logs below are probably unrelated:
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated
+stripe.webhook received invoice.updated

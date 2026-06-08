@@ -1,0 +1,30 @@
+Task: Fix Windows path normalization in src/path_utils.py. A report path like C:\repo\src\main.py should normalize to src/main.py, but current behavior leaves backslashes in the result and breaks downstream file matching. Preserve the helper signature. Relevant failure: expected src/main.py but got src\main.py.
+Current: behavior leaves backslashes in the result and breaks downstream file matching.
+Expected: normalize to src/main.py, but current behavior leaves backslashes in the result and breaks downstream file matching. Preserve the helper signature. Relevant failure: expected src/main.py but got src\main.py.
+Likely areas:
+- src/path_utils.py
+- main.py
+- src/main.py
+Constraints:
+- Preserve the helper signature
+Acceptance criteria:
+- normalize to src/main.py, but current behavior leaves backslashes in the result and breaks downstream file matching. Preserve the helper signature. Relevant failure: expected src/main.py but got src\main.py
+Relevant context:
+- src/path_utils.py: Fix Windows path normalization in src/path_utils.py. A report path like C:\repo\src\main.py should normalize to src/main.py, but current behavior leaves backslashes in the result…
+Output:
+- Root cause
+- Files changed
+- Patch summary
+- Tests run/recommended
+- No long background
+- No unrelated refactors
+Avoid:
+- Long background explanations
+- Unrelated refactors
+- Full file rewrites unless necessary
+
+Reliability status: ready
+Package type: execution
+Semantic warnings:
+- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.
+Recommended action: Proceed with execution package. Apply minimal changes and validate with tests.

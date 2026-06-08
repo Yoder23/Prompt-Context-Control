@@ -1,0 +1,1 @@
+﻿Code review src/auth/session.ts for high-confidence security and correctness issues. Group findings by severity and include file/line.

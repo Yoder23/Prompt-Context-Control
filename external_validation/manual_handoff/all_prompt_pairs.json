@@ -1,0 +1,85 @@
+{
+  "pairs": [
+    {
+      "case": "billing_rounding",
+      "mode": "balanced",
+      "agent": "codex",
+      "messy_prompt": "Fix invoice total rounding in src/billing.py. Current behavior truncates tax and undercharges customers. Expected total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public API stable. Add a focused test if needed. Relevant failure: expected 108.25 but got 108.00.",
+      "clean_prompt": "Task: Fix invoice total rounding in src/billing.py. Current behavior truncates tax.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n",
+      "messy_tokens": 50,
+      "clean_tokens": 24
+    },
+    {
+      "case": "complex_checkout_totals",
+      "mode": "balanced",
+      "agent": "codex",
+      "messy_prompt": "Checkout totals are wrong in src/cart_totals.py and src/discounts.py.\nCurrent issue: coupon is applied after tax, and oversized coupon values can produce invalid totals.\nExpected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax.\nFailing evidence: calculate_total(100, 0.10, 0.20) expected 88.0 but got 90.0.\nNo broad refactor. Keep function signatures stable. Add/update focused tests only.\n\nNoise (ignore):\n- webhook received invoice.updated x200\n- package-lock.json changed\n- unrelated file src/avatar.py formatting only\n",
+      "clean_prompt": "Fix: Checkout totals are wrong in src/cart_totals.py and src/discounts.py; File: src/cart_totals.py; Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax; Tests: focused boundary checks",
+      "messy_tokens": 112,
+      "clean_tokens": 39
+    },
+    {
+      "case": "complex_retry_jitter",
+      "mode": "balanced",
+      "agent": "codex",
+      "messy_prompt": "Retry scheduling is flaky across src/backoff.py and src/client.py.\nCurrent behavior: delays grow linearly and can exceed cap; attempt 3 with cap=2.0 returns 3.2.\nExpected behavior: exponential backoff with bounded jitter, always <= cap.\nKeep public APIs unchanged. Add focused tests for cap and monotonicity.\nObserved noise (ignore): heartbeat logs, old deploy traces, unrelated markdown churn.\n",
+      "clean_prompt": "Task: Retry scheduling is flaky across src/backoff.py and src/client.py.\nRule: Deliver expected behavior: exponential backoff with bounded jitter, always <= cap.\nTests: Add tests: Add boundary tests around threshold values, including decimal precision edge cases.\n",
+      "messy_tokens": 63,
+      "clean_tokens": 40
+    },
+    {
+      "case": "discount_cap",
+      "mode": "balanced",
+      "agent": "codex",
+      "messy_prompt": "Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price below the minimum floor and some users get free orders. Expected: never return below min_price. Keep function signature unchanged. Add/update focused tests only. Failing example: apply_discount(10.0, 0.95, 2.0) should return 2.0 but returns 0.5.",
+      "clean_prompt": "Task: Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price.\nRule: Preserve numeric floor and ceiling invariants. Rounding order matters.\nTests: Add boundary tests for threshold values and decimal precision.\n",
+      "messy_tokens": 68,
+      "clean_tokens": 35
+    },
+    {
+      "case": "path_normalization",
+      "mode": "balanced",
+      "agent": "codex",
+      "messy_prompt": "Fix Windows path normalization in src/path_utils.py. A report path like C:\\repo\\src\\main.py should normalize to src/main.py, but current behavior leaves backslashes in the result and breaks downstream file matching. Preserve the helper signature. Relevant failure: expected src/main.py but got src\\main.py.",
+      "clean_prompt": "Task: Fix Windows path normalization in src/path_utils.py. A report path like.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n",
+      "messy_tokens": 52,
+      "clean_tokens": 24
+    },
+    {
+      "case": "retry_backoff",
+      "mode": "balanced",
+      "agent": "codex",
+      "messy_prompt": "Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too early, so the second retry fires immediately instead of waiting 1.0s. Expected delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API stable. Relevant failure: retry_request(2) returned 0.5 instead of 1.0.",
+      "clean_prompt": "Task: Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too.\nRule: Deliver expected behavior: delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API.\nTests: Add focused tests for core path and one boundary case.\n",
+      "messy_tokens": 64,
+      "clean_tokens": 55
+    },
+    {
+      "case": "simple_clamp_percentage",
+      "mode": "balanced",
+      "agent": "codex",
+      "messy_prompt": "Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show >100% or negative percentages from dirty inputs.\nCurrent issue: success_rate(12, 10) returns 120.0 and success_rate(-1, 10) returns -10.0.\nExpected: percentage must always stay in [0, 100], and total=0 should safely return 0.0.\nKeep function signature unchanged and add/update focused tests only.\n",
+      "clean_prompt": "Task: Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show.\nRule: Deliver expected behavior: percentage must always stay in [0, 100], and total=0 should safely return 0.0.\nTests: Add tests: Keep function signature unchanged and add/update focused tests only.\n",
+      "messy_tokens": 82,
+      "clean_tokens": 60
+    },
+    {
+      "case": "simple_username_normalize",
+      "mode": "balanced",
+      "agent": "codex",
+      "messy_prompt": "Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.\nCurrent behavior: normalize_username(\" Alice   Doe \") returns \"Alice   Doe\".\nExpected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.\nKeep function name/signature unchanged and add minimal tests.\n",
+      "clean_prompt": "Task: Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.\nRule: Deliver expected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.\nTests: Add tests: Keep function name/signature unchanged and add minimal tests.\n",
+      "messy_tokens": 60,
+      "clean_tokens": 54
+    },
+    {
+      "case": "slug_sanitizer",
+      "mode": "balanced",
+      "agent": "codex",
+      "messy_prompt": "Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes and uppercase chars in output. Expected slug for \" Hello,  World!! \" is \"hello-world\". Preserve function name and return type. Add minimal tests only. Failing test shows \"Hello--World\" was returned.",
+      "clean_prompt": "Task: Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes.\nRule: Preserve expected behavior and avoid regressions.\nTests: Run focused tests.\n",
+      "messy_tokens": 55,
+      "clean_tokens": 24
+    }
+  ]
+}

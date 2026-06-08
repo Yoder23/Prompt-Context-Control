@@ -1,0 +1,5 @@
+Retry scheduling is flaky across src/backoff.py and src/client.py.
+Current behavior: delays grow linearly and can exceed cap; attempt 3 with cap=2.0 returns 3.2.
+Expected behavior: exponential backoff with bounded jitter, always <= cap.
+Keep public APIs unchanged. Add focused tests for cap and monotonicity.
+Observed noise (ignore): heartbeat logs, old deploy traces, unrelated markdown churn.

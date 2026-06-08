@@ -1,0 +1,8 @@
+{
+  "average_input_reduction": -1000.0,
+  "average_lost_requirements": 0.5,
+  "average_hallucinated_requirements": 1.0,
+  "average_compact_tokens": 220.0,
+  "average_output_policy_length": 6.0,
+  "status_accuracy": 0.5
+}

@@ -1,0 +1,4 @@
+Annual subscribers see the annual renewal date
+Monthly subscribers remain unchanged
+Preserve existing layout
+Add or update nearby tests if relevant

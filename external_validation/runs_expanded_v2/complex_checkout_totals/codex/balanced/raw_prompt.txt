@@ -1,0 +1,10 @@
+Checkout totals are wrong in src/cart_totals.py and src/discounts.py.
+Current issue: coupon is applied after tax, and oversized coupon values can produce invalid totals.
+Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax.
+Failing evidence: calculate_total(100, 0.10, 0.20) expected 88.0 but got 90.0.
+No broad refactor. Keep function signatures stable. Add/update focused tests only.
+
+Noise (ignore):
+- webhook received invoice.updated x200
+- package-lock.json changed
+- unrelated file src/avatar.py formatting only

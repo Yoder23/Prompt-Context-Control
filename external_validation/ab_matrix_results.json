@@ -1,0 +1,562 @@
+{
+  "summaries": [
+    {
+      "cases": 3,
+      "average_raw_prompt_tokens": 55.33,
+      "average_compiled_prompt_tokens": 255.67,
+      "average_prompt_token_delta": 200.33,
+      "average_prompt_token_ratio": 4.67,
+      "raw_tests_pass_rate": 0.0,
+      "compiled_tests_pass_rate": 1.0,
+      "raw_patch_correctness": 0.0,
+      "compiled_patch_correctness": 1.0,
+      "average_patch_correctness_gain": 1.0,
+      "average_tests_pass_gain": 1.0,
+      "average_files_touched_delta": 2.333,
+      "agent": "codex",
+      "mode": "balanced"
+    },
+    {
+      "cases": 3,
+      "average_raw_prompt_tokens": 55.33,
+      "average_compiled_prompt_tokens": 238.0,
+      "average_prompt_token_delta": 182.67,
+      "average_prompt_token_ratio": 4.34,
+      "raw_tests_pass_rate": 0.0,
+      "compiled_tests_pass_rate": 1.0,
+      "raw_patch_correctness": 0.0,
+      "compiled_patch_correctness": 1.0,
+      "average_patch_correctness_gain": 1.0,
+      "average_tests_pass_gain": 1.0,
+      "average_files_touched_delta": 2.333,
+      "agent": "codex",
+      "mode": "max_savings"
+    },
+    {
+      "cases": 3,
+      "average_raw_prompt_tokens": 55.33,
+      "average_compiled_prompt_tokens": 255.67,
+      "average_prompt_token_delta": 200.33,
+      "average_prompt_token_ratio": 4.67,
+      "raw_tests_pass_rate": 0.0,
+      "compiled_tests_pass_rate": 1.0,
+      "raw_patch_correctness": 0.0,
+      "compiled_patch_correctness": 1.0,
+      "average_patch_correctness_gain": 1.0,
+      "average_tests_pass_gain": 1.0,
+      "average_files_touched_delta": 2.333,
+      "agent": "copilot",
+      "mode": "balanced"
+    },
+    {
+      "cases": 3,
+      "average_raw_prompt_tokens": 55.33,
+      "average_compiled_prompt_tokens": 238.0,
+      "average_prompt_token_delta": 182.67,
+      "average_prompt_token_ratio": 4.34,
+      "raw_tests_pass_rate": 0.0,
+      "compiled_tests_pass_rate": 1.0,
+      "raw_patch_correctness": 0.0,
+      "compiled_patch_correctness": 1.0,
+      "average_patch_correctness_gain": 1.0,
+      "average_tests_pass_gain": 1.0,
+      "average_files_touched_delta": 2.333,
+      "agent": "copilot",
+      "mode": "max_savings"
+    }
+  ],
+  "results": [
+    {
+      "case": "billing_rounding",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_prompt_tokens": 50,
+      "compiled_prompt_tokens": 239,
+      "prompt_token_delta": 189,
+      "prompt_token_ratio": 4.78,
+      "raw_run": {
+        "reference_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "actual_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "files_touched": 2,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 2,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "path_normalization",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_prompt_tokens": 52,
+      "compiled_prompt_tokens": 272,
+      "prompt_token_delta": 220,
+      "prompt_token_ratio": 5.231,
+      "raw_run": {
+        "reference_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "actual_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "files_touched": 2,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 2,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "retry_backoff",
+      "agent": "codex",
+      "mode": "balanced",
+      "raw_prompt_tokens": 64,
+      "compiled_prompt_tokens": 256,
+      "prompt_token_delta": 192,
+      "prompt_token_ratio": 4.0,
+      "raw_run": {
+        "reference_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "actual_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "files_touched": 3,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 3,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "billing_rounding",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_prompt_tokens": 50,
+      "compiled_prompt_tokens": 228,
+      "prompt_token_delta": 178,
+      "prompt_token_ratio": 4.56,
+      "raw_run": {
+        "reference_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "actual_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "files_touched": 2,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 2,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "path_normalization",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_prompt_tokens": 52,
+      "compiled_prompt_tokens": 240,
+      "prompt_token_delta": 188,
+      "prompt_token_ratio": 4.615,
+      "raw_run": {
+        "reference_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "actual_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "files_touched": 2,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 2,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "retry_backoff",
+      "agent": "codex",
+      "mode": "max_savings",
+      "raw_prompt_tokens": 64,
+      "compiled_prompt_tokens": 246,
+      "prompt_token_delta": 182,
+      "prompt_token_ratio": 3.844,
+      "raw_run": {
+        "reference_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "actual_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "files_touched": 3,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 3,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "billing_rounding",
+      "agent": "copilot",
+      "mode": "balanced",
+      "raw_prompt_tokens": 50,
+      "compiled_prompt_tokens": 239,
+      "prompt_token_delta": 189,
+      "prompt_token_ratio": 4.78,
+      "raw_run": {
+        "reference_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "actual_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "files_touched": 2,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 2,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "path_normalization",
+      "agent": "copilot",
+      "mode": "balanced",
+      "raw_prompt_tokens": 52,
+      "compiled_prompt_tokens": 272,
+      "prompt_token_delta": 220,
+      "prompt_token_ratio": 5.231,
+      "raw_run": {
+        "reference_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "actual_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "files_touched": 2,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 2,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "retry_backoff",
+      "agent": "copilot",
+      "mode": "balanced",
+      "raw_prompt_tokens": 64,
+      "compiled_prompt_tokens": 256,
+      "prompt_token_delta": 192,
+      "prompt_token_ratio": 4.0,
+      "raw_run": {
+        "reference_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "actual_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "files_touched": 3,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 3,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "billing_rounding",
+      "agent": "copilot",
+      "mode": "max_savings",
+      "raw_prompt_tokens": 50,
+      "compiled_prompt_tokens": 228,
+      "prompt_token_delta": 178,
+      "prompt_token_ratio": 4.56,
+      "raw_run": {
+        "reference_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "actual_changed_files": [
+          "billing.py",
+          "tests/test_billing.py"
+        ],
+        "files_touched": 2,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 2,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "path_normalization",
+      "agent": "copilot",
+      "mode": "max_savings",
+      "raw_prompt_tokens": 52,
+      "compiled_prompt_tokens": 240,
+      "prompt_token_delta": 188,
+      "prompt_token_ratio": 4.615,
+      "raw_run": {
+        "reference_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "actual_changed_files": [
+          "path_utils.py",
+          "tests/test_path_utils.py"
+        ],
+        "files_touched": 2,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 2,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    },
+    {
+      "case": "retry_backoff",
+      "agent": "copilot",
+      "mode": "max_savings",
+      "raw_prompt_tokens": 64,
+      "compiled_prompt_tokens": 246,
+      "prompt_token_delta": 182,
+      "prompt_token_ratio": 3.844,
+      "raw_run": {
+        "reference_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "actual_changed_files": [],
+        "files_touched": 0,
+        "tests_passed": 0,
+        "tests_returncode": 1,
+        "patch_correctness": 0.0
+      },
+      "compiled_run": {
+        "reference_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "actual_changed_files": [
+          "retry.py",
+          "service.py",
+          "tests/test_retry.py"
+        ],
+        "files_touched": 3,
+        "tests_passed": 1,
+        "tests_returncode": 0,
+        "patch_correctness": 1.0
+      },
+      "patch_correctness_gain": 1.0,
+      "tests_pass_gain": 1,
+      "files_touched_delta": 3,
+      "bundle_path": null,
+      "status": "ready",
+      "package_type": "execution"
+    }
+  ]
+}

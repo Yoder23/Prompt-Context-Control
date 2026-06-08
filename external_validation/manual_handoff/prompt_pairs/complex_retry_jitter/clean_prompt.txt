@@ -1,0 +1,3 @@
+Task: Retry scheduling is flaky across src/backoff.py and src/client.py.
+Rule: Deliver expected behavior: exponential backoff with bounded jitter, always <= cap.
+Tests: Add tests: Add boundary tests around threshold values, including decimal precision edge cases.

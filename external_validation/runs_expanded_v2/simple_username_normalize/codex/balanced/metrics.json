@@ -1,0 +1,25 @@
+{
+  "case": "simple_username_normalize",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 60,
+  "compiled_tokens": 41,
+  "token_delta": -19,
+  "token_ratio": 0.683,
+  "reference_changed_files": [
+    "tests/test_usernames.py",
+    "usernames.py"
+  ],
+  "actual_changed_files": [
+    "tests/test_usernames.py",
+    "usernames.py"
+  ],
+  "files_touched": 2,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Fix: Please patch src/usernames.py. We still accept messy usernames and...; File: src/usernames.py; Expected: lowercase, trim, collapse whitespace/punctuation to single underscores,...; Tests: add boundary and decimal-edge checks\n"
+}

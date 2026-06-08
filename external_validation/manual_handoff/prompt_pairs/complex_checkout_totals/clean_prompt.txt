@@ -1,0 +1,1 @@
+Fix: Checkout totals are wrong in src/cart_totals.py and src/discounts.py; File: src/cart_totals.py; Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax; Tests: focused boundary checks

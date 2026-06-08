@@ -1,0 +1,15 @@
+{
+  "raw_tokens": 50,
+  "compiled_tokens": 239,
+  "token_delta": 189,
+  "reference_changed_files": [
+    "billing.py",
+    "tests/test_billing.py"
+  ],
+  "actual_changed_files": [
+    "billing.py",
+    "tests/test_billing.py"
+  ],
+  "tests_passed": 1,
+  "patch_correctness": 1.0
+}

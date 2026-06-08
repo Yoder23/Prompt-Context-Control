@@ -1,0 +1,25 @@
+{
+  "case": "billing_rounding",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 50,
+  "compiled_tokens": 43,
+  "token_delta": -7,
+  "token_ratio": 0.86,
+  "reference_changed_files": [
+    "billing.py",
+    "tests/test_billing.py"
+  ],
+  "actual_changed_files": [
+    "billing.py",
+    "tests/test_billing.py"
+  ],
+  "files_touched": 2,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Fix: Fix invoice total rounding in src/billing.py. Current behavior trun...; File: src/billing.py; Expected: total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public A...\n"
+}

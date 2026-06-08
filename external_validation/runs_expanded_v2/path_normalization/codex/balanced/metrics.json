@@ -1,0 +1,25 @@
+{
+  "case": "path_normalization",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 52,
+  "compiled_tokens": 43,
+  "token_delta": -9,
+  "token_ratio": 0.827,
+  "reference_changed_files": [
+    "path_utils.py",
+    "tests/test_path_utils.py"
+  ],
+  "actual_changed_files": [
+    "path_utils.py",
+    "tests/test_path_utils.py"
+  ],
+  "files_touched": 2,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Fix: Fix Windows path normalization in src/path_utils.py. A report path...; File: src/path_utils.py; Expected: normalize to src/main.py, but current behavior leaves backslashes in the...; Tests: add boundary and decimal-edge checks\n"
+}

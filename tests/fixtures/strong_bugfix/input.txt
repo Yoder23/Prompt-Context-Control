@@ -1,0 +1,1 @@
+﻿Fix checkout total crash in src/checkout/CartSummary.tsx. Current: crashes on submit with TypeError reading total. Expected: submit succeeds and renders updated total. Preserve existing layout. Add or update nearby tests if relevant. Failing test: expected submit to show total but got TypeError.

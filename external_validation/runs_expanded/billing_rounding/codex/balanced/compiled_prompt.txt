@@ -1,0 +1,29 @@
+Task: Fix invoice total rounding in src/billing.py. Current behavior truncates tax and undercharges customers. Expected total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public API stable. Add a focused test if needed. Relevant failure: expected 108.25 but got 108.00.
+Current: behavior truncates tax and undercharges customers.
+Expected: total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public API stable. Add a focused test if needed. Relevant failure: expected 108.25 but got 108.00.
+Likely areas:
+- src/billing.py
+Constraints:
+- Keep the public API stable
+Acceptance criteria:
+- total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public API stable. Add a focused test if needed. Relevant failure: expected 108.25 but got 108.00
+- Relevant tests run or recommended
+Relevant context:
+- src/billing.py: Fix invoice total rounding in src/billing.py. Relevant failure: expected 108.25 but got 108.00.
+Output:
+- Root cause
+- Files changed
+- Patch summary
+- Tests run/recommended
+- No long background
+- No unrelated refactors
+Avoid:
+- Long background explanations
+- Unrelated refactors
+- Full file rewrites unless necessary
+
+Reliability status: ready
+Package type: execution
+Semantic warnings:
+- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.
+Recommended action: Proceed with execution package. Apply minimal changes and validate with tests.

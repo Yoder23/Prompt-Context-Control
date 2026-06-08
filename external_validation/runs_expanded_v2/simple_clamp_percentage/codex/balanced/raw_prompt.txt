@@ -1,0 +1,4 @@
+Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show >100% or negative percentages from dirty inputs.
+Current issue: success_rate(12, 10) returns 120.0 and success_rate(-1, 10) returns -10.0.
+Expected: percentage must always stay in [0, 100], and total=0 should safely return 0.0.
+Keep function signature unchanged and add/update focused tests only.

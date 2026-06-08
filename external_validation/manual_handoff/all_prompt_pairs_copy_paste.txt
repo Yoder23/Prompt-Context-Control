@@ -1,0 +1,146 @@
+PROMPT PAIRS (COPY/PASTE READY)
+mode=balanced agent=codex cases=9
+Copy one prompt block at a time. Clean prompts are the v4/v5 handoff output.
+
+================================================================================
+CASE 1: billing_rounding
+tokens: messy=50 clean=24
+messy file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/billing_rounding/messy_prompt.txt
+clean file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/billing_rounding/clean_prompt.txt
+
+MESSY PROMPT
+Fix invoice total rounding in src/billing.py. Current behavior truncates tax and undercharges customers. Expected total for 100.00 with 8.25% tax is 108.25, not 108.00. Keep the public API stable. Add a focused test if needed. Relevant failure: expected 108.25 but got 108.00.
+
+CLEAN PROMPT
+Task: Fix invoice total rounding in src/billing.py. Current behavior truncates tax.
+Rule: Preserve expected behavior and avoid regressions.
+Tests: Run focused tests.
+
+================================================================================
+CASE 2: complex_checkout_totals
+tokens: messy=112 clean=39
+messy file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/complex_checkout_totals/messy_prompt.txt
+clean file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/complex_checkout_totals/clean_prompt.txt
+
+MESSY PROMPT
+Checkout totals are wrong in src/cart_totals.py and src/discounts.py.
+Current issue: coupon is applied after tax, and oversized coupon values can produce invalid totals.
+Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax.
+Failing evidence: calculate_total(100, 0.10, 0.20) expected 88.0 but got 90.0.
+No broad refactor. Keep function signatures stable. Add/update focused tests only.
+
+Noise (ignore):
+- webhook received invoice.updated x200
+- package-lock.json changed
+- unrelated file src/avatar.py formatting only
+
+CLEAN PROMPT
+Fix: Checkout totals are wrong in src/cart_totals.py and src/discounts.py; File: src/cart_totals.py; Expected: apply coupon to subtotal first, clamp coupon to [0, 1], then apply tax; Tests: focused boundary checks
+
+================================================================================
+CASE 3: complex_retry_jitter
+tokens: messy=63 clean=40
+messy file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/complex_retry_jitter/messy_prompt.txt
+clean file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/complex_retry_jitter/clean_prompt.txt
+
+MESSY PROMPT
+Retry scheduling is flaky across src/backoff.py and src/client.py.
+Current behavior: delays grow linearly and can exceed cap; attempt 3 with cap=2.0 returns 3.2.
+Expected behavior: exponential backoff with bounded jitter, always <= cap.
+Keep public APIs unchanged. Add focused tests for cap and monotonicity.
+Observed noise (ignore): heartbeat logs, old deploy traces, unrelated markdown churn.
+
+CLEAN PROMPT
+Task: Retry scheduling is flaky across src/backoff.py and src/client.py.
+Rule: Deliver expected behavior: exponential backoff with bounded jitter, always <= cap.
+Tests: Add tests: Add boundary tests around threshold values, including decimal precision edge cases.
+
+================================================================================
+CASE 4: discount_cap
+tokens: messy=68 clean=35
+messy file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/discount_cap/messy_prompt.txt
+clean file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/discount_cap/clean_prompt.txt
+
+MESSY PROMPT
+Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price below the minimum floor and some users get free orders. Expected: never return below min_price. Keep function signature unchanged. Add/update focused tests only. Failing example: apply_discount(10.0, 0.95, 2.0) should return 2.0 but returns 0.5.
+
+CLEAN PROMPT
+Task: Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price.
+Rule: Preserve numeric floor and ceiling invariants. Rounding order matters.
+Tests: Add boundary tests for threshold values and decimal precision.
+
+================================================================================
+CASE 5: path_normalization
+tokens: messy=52 clean=24
+messy file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/path_normalization/messy_prompt.txt
+clean file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/path_normalization/clean_prompt.txt
+
+MESSY PROMPT
+Fix Windows path normalization in src/path_utils.py. A report path like C:\repo\src\main.py should normalize to src/main.py, but current behavior leaves backslashes in the result and breaks downstream file matching. Preserve the helper signature. Relevant failure: expected src/main.py but got src\main.py.
+
+CLEAN PROMPT
+Task: Fix Windows path normalization in src/path_utils.py. A report path like.
+Rule: Preserve expected behavior and avoid regressions.
+Tests: Run focused tests.
+
+================================================================================
+CASE 6: retry_backoff
+tokens: messy=64 clean=55
+messy file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/retry_backoff/messy_prompt.txt
+clean file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/retry_backoff/clean_prompt.txt
+
+MESSY PROMPT
+Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too early, so the second retry fires immediately instead of waiting 1.0s. Expected delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API stable. Relevant failure: retry_request(2) returned 0.5 instead of 1.0.
+
+CLEAN PROMPT
+Task: Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too.
+Rule: Deliver expected behavior: delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API.
+Tests: Add focused tests for core path and one boundary case.
+
+================================================================================
+CASE 7: simple_clamp_percentage
+tokens: messy=82 clean=60
+messy file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/simple_clamp_percentage/messy_prompt.txt
+clean file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/simple_clamp_percentage/clean_prompt.txt
+
+MESSY PROMPT
+Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show >100% or negative percentages from dirty inputs.
+Current issue: success_rate(12, 10) returns 120.0 and success_rate(-1, 10) returns -10.0.
+Expected: percentage must always stay in [0, 100], and total=0 should safely return 0.0.
+Keep function signature unchanged and add/update focused tests only.
+
+CLEAN PROMPT
+Task: Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show.
+Rule: Deliver expected behavior: percentage must always stay in [0, 100], and total=0 should safely return 0.0.
+Tests: Add tests: Keep function signature unchanged and add/update focused tests only.
+
+================================================================================
+CASE 8: simple_username_normalize
+tokens: messy=60 clean=54
+messy file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/simple_username_normalize/messy_prompt.txt
+clean file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/simple_username_normalize/clean_prompt.txt
+
+MESSY PROMPT
+Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.
+Current behavior: normalize_username(" Alice   Doe ") returns "Alice   Doe".
+Expected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.
+Keep function name/signature unchanged and add minimal tests.
+
+CLEAN PROMPT
+Task: Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.
+Rule: Deliver expected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.
+Tests: Add tests: Keep function name/signature unchanged and add minimal tests.
+
+================================================================================
+CASE 9: slug_sanitizer
+tokens: messy=55 clean=24
+messy file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/slug_sanitizer/messy_prompt.txt
+clean file: C:/Users/samyo/Downloads/cac_context_compiler_v1_3/cac_context_compiler_v1_3/external_validation/manual_handoff/prompt_pairs/slug_sanitizer/clean_prompt.txt
+
+MESSY PROMPT
+Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes and uppercase chars in output. Expected slug for " Hello,  World!! " is "hello-world". Preserve function name and return type. Add minimal tests only. Failing test shows "Hello--World" was returned.
+
+CLEAN PROMPT
+Task: Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes.
+Rule: Preserve expected behavior and avoid regressions.
+Tests: Run focused tests.

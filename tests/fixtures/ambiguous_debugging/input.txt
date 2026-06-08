@@ -1,0 +1,1 @@
+﻿Investigate why checkout intermittently fails in production. Not enough repro details. Do not patch unless evidence is sufficient.

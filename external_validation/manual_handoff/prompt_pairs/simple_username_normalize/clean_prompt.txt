@@ -1,0 +1,3 @@
+Task: Please patch src/usernames.py. We still accept messy usernames and downstream matching breaks.
+Rule: Deliver expected behavior: lowercase, trim, collapse whitespace/punctuation to single underscores, and remove leading/trailing separators.
+Tests: Add tests: Keep function name/signature unchanged and add minimal tests.

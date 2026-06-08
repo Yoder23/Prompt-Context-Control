@@ -1,0 +1,9 @@
+Task: Need urgent help fixing checkout totals bug in this repo. I think src/cart_totals.py and src/discounts.py are involved but there may be callsites too. Right now coupons are being handled in the wrong order vs tax, and very large coupon values can create invalid totals.
+Current: coupons are being handled in the wrong order vs tax, and very large coupon values can create invalid totals.
+Expected: 88.0 but got 90.0.
+Constraint: keep function signatures unchanged.
+Test: Add boundary tests around threshold values, including decimal precision edge cases.
+Test: Relevant tests run or recommended.
+Evidence: src/cart_totals.py: I think src/cart_totals.py and src/discounts.py are involved but there may be callsites too.
+Output: Root cause, Files changed
+Risk: usable_with_caution; use caution

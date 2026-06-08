@@ -1,0 +1,27 @@
+{
+  "case": "retry_backoff",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 64,
+  "compiled_tokens": 256,
+  "token_delta": 192,
+  "token_ratio": 4.0,
+  "reference_changed_files": [
+    "retry.py",
+    "service.py",
+    "tests/test_retry.py"
+  ],
+  "actual_changed_files": [
+    "retry.py",
+    "service.py",
+    "tests/test_retry.py"
+  ],
+  "files_touched": 3,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Task: Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too early, so the second retry fires immediately instead of waiting 1.0s. Expected delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API stable. Relevant failure: retry_request(2) returned 0.5 instead of 1.0.\nCurrent: behavior computes delays too early, so the second retry fires immediately instead of waiting 1.\nExpected: delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API stable. Relevant failure: retry_request(2) returned 0.5 instead of 1.0.\nLikely areas:\n- src/retry.py\n- src/service.py\nConstraints:\n- Keep the public API stable\nAcceptance criteria:\n- delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API stable. Relevant failure: retry_request(2) returned 0.5 instead of 1.0\nRelevant context:\n- src/retry.py: Fix the retry schedule bug in src/retry.py and src/service.py.\nOutput:\n- Root cause\n- Files changed\n- Patch summary\n- Tests run/recommended\n- No long background\n- No unrelated refactors\nAvoid:\n- Long background explanations\n- Unrelated refactors\n- Full file rewrites unless necessary\n\nReliability status: ready\nPackage type: execution\nSemantic warnings:\n- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.\nRecommended action: Proceed with execution package. Apply minimal changes and validate with tests.\n"
+}

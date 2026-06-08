@@ -1,0 +1,1 @@
+Fix: Please patch src/usernames.py. We still accept messy usernames and...; File: src/usernames.py; Expected: lowercase, trim, collapse whitespace/punctuation to single underscores,...; Tests: add boundary and decimal-edge checks

@@ -1,0 +1,29 @@
+Task: Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes and uppercase chars in output. Expected slug for " Hello, World!! " is "hello-world". Preserve function name and return type. Add minimal tests only. Failing test shows "Hello--World" was returned.
+Current: ly leaves repeated dashes and uppercase chars in output.
+Expected: slug for " Hello, World!! " is "hello-world". Preserve function name and return type. Add minimal tests only. Failing test shows "Hello--World" was returned.
+Likely areas:
+- src/slug.py
+Constraints:
+- Preserve function name and return type
+Acceptance criteria:
+- slug for " Hello, World!! " is "hello-world". Preserve function name and return type. Add minimal tests only. Failing test shows "Hello--World" was returned
+- Relevant tests run or recommended
+Relevant context:
+- src/slug.py: Fix slug sanitizer in src/slug.py. Preserve function name and return type.
+Output:
+- Root cause
+- Files changed
+- Patch summary
+- Tests run/recommended
+- No long background
+- No unrelated refactors
+Avoid:
+- Long background explanations
+- Unrelated refactors
+- Full file rewrites unless necessary
+
+Reliability status: ready
+Package type: execution
+Semantic warnings:
+- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.
+Recommended action: Proceed with execution package. Apply minimal changes and validate with tests.

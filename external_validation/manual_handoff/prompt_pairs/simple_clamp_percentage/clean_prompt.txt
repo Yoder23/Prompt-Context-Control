@@ -1,0 +1,3 @@
+Task: Need a quick fix in src/metrics.py. We compute success rate but dashboards sometimes show.
+Rule: Deliver expected behavior: percentage must always stay in [0, 100], and total=0 should safely return 0.0.
+Tests: Add tests: Keep function signature unchanged and add/update focused tests only.

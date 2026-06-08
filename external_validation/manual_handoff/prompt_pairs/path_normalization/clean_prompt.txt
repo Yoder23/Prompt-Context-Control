@@ -1,0 +1,3 @@
+Task: Fix Windows path normalization in src/path_utils.py. A report path like.
+Rule: Preserve expected behavior and avoid regressions.
+Tests: Run focused tests.

@@ -1,0 +1,27 @@
+{
+  "case": "complex_retry_jitter",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 63,
+  "compiled_tokens": 54,
+  "token_delta": -9,
+  "token_ratio": 0.857,
+  "reference_changed_files": [
+    "backoff.py",
+    "client.py",
+    "tests/test_retry_jitter.py"
+  ],
+  "actual_changed_files": [
+    "backoff.py",
+    "client.py",
+    "tests/test_retry_jitter.py"
+  ],
+  "files_touched": 3,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Fix: Retry scheduling is flaky across src/backoff.py and src/client.py; File: src/backoff.py; Expected: exponential backoff with bounded jitter, always <= cap; Invariant: Preserve numeric floor/ceiling invariants exactly; do not violate them because of rounding order; Tests: Add boundary tests around threshold values, including decimal precision edge cases\n"
+}

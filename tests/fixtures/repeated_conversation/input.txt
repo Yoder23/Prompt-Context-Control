@@ -1,0 +1,1 @@
+﻿Can you fix checkout crash? It crashes on submit. Please fix checkout crash. Please fix checkout crash. Error: TypeError in src/checkout/CartSummary.tsx:84

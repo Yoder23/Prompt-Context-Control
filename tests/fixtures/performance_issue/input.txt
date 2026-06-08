@@ -1,0 +1,1 @@
+﻿Optimize slow checkout summary render in src/checkout/Summary.tsx. Current: render takes 900ms on 200 items. Expected: under 200ms.

@@ -1,0 +1,1 @@
+﻿Fix checkout crash. TypeError reading total at src/checkout/CartSummary.tsx:84.

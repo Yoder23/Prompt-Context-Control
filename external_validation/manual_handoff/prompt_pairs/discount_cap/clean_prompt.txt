@@ -1,0 +1,3 @@
+Task: Please fix pricing discount logic in src/pricing.py. Right now discount can drive final price.
+Rule: Preserve numeric floor and ceiling invariants. Rounding order matters.
+Tests: Add boundary tests for threshold values and decimal precision.

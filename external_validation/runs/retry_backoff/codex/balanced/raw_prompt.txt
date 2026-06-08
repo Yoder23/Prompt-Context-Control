@@ -1,0 +1,1 @@
+Fix the retry schedule bug in src/retry.py and src/service.py. Current behavior computes delays too early, so the second retry fires immediately instead of waiting 1.0s. Expected delays should be exponential: 0.5s, 1.0s, 2.0s for attempts 1, 2, 3. Keep the public API stable. Relevant failure: retry_request(2) returned 0.5 instead of 1.0.

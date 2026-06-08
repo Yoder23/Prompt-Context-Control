@@ -1,0 +1,25 @@
+{
+  "case": "slug_sanitizer",
+  "agent": "codex",
+  "mode": "balanced",
+  "raw_tokens": 55,
+  "compiled_tokens": 266,
+  "token_delta": 211,
+  "token_ratio": 4.836,
+  "reference_changed_files": [
+    "slug.py",
+    "tests/test_slug.py"
+  ],
+  "actual_changed_files": [
+    "slug.py",
+    "tests/test_slug.py"
+  ],
+  "files_touched": 2,
+  "tests_passed": 1,
+  "tests_returncode": 0,
+  "patch_correctness": 1.0,
+  "bundle_path": null,
+  "status": "ready",
+  "package_type": "execution",
+  "compiled_prompt": "Task: Fix slug sanitizer in src/slug.py. It currently leaves repeated dashes and uppercase chars in output. Expected slug for \" Hello, World!! \" is \"hello-world\". Preserve function name and return type. Add minimal tests only. Failing test shows \"Hello--World\" was returned.\nCurrent: ly leaves repeated dashes and uppercase chars in output.\nExpected: slug for \" Hello, World!! \" is \"hello-world\". Preserve function name and return type. Add minimal tests only. Failing test shows \"Hello--World\" was returned.\nLikely areas:\n- src/slug.py\nConstraints:\n- Preserve function name and return type\nAcceptance criteria:\n- slug for \" Hello, World!! \" is \"hello-world\". Preserve function name and return type. Add minimal tests only. Failing test shows \"Hello--World\" was returned\n- Relevant tests run or recommended\nRelevant context:\n- src/slug.py: Fix slug sanitizer in src/slug.py. Preserve function name and return type.\nOutput:\n- Root cause\n- Files changed\n- Patch summary\n- Tests run/recommended\n- No long background\n- No unrelated refactors\nAvoid:\n- Long background explanations\n- Unrelated refactors\n- Full file rewrites unless necessary\n\nReliability status: ready\nPackage type: execution\nSemantic warnings:\n- [important] negative_input_savings: Compiled package is longer than the original prompt; negative savings reported.\nRecommended action: Proceed with execution package. Apply minimal changes and validate with tests.\n"
+}

@@ -1,0 +1,1 @@
+Fix: Retry scheduling is flaky across src/backoff.py and src/client.py; File: src/backoff.py; Expected: exponential backoff with bounded jitter, always <= cap; Invariant: Preserve numeric floor/ceiling invariants exactly; do not violate them because of rounding order; Tests: Add boundary tests around threshold values, including decimal precision edge cases
